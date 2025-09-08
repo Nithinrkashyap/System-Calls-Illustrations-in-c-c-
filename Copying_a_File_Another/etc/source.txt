@@ -1,0 +1,20 @@
+     Hi......hello RIPTION
+     The file name specified by path is opened for reading and/or writing, as specified by the argument oflag; the file descriptor is returned to the
+     calling process.
+
+     The oflag argument may indicate that the file is to be created if it does not exist (by specifying the O_CREAT flag).  In this case, open() and
+     openat() require an additional argument mode_t mode; the file is created with mode mode as described in chmod(2) and modified by the process' umask
+     value (see umask(2)).
+
+     The openat() function is equivalent to the open() function except in the case where the path specifies a relative path.  In this case the file to be
+     opened is determined relative to the directory associated with the file descriptor fd instead of the current working directory.  The oflag argument
+     and the optional fourth argument correspond exactly to the arguments for open().  If openat() is passed the special value AT_FDCWD in the fd
+     argument, the current working directory is used and the behavior is identical to a call to open().
+
+     The flags specified for the oflag argument must include exactly one of the following file access modes:
+
+           O_RDONLY        open for reading only
+           O_WRONLY        open for writing only
+           O_RDWR          open for reading and writing
+           O_SEARCH        open directory for searching
+           O_EXEC          open for execute only
